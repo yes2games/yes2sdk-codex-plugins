@@ -6,6 +6,19 @@ All notable changes to this plugin. Format follows
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-22
+
+### Fixed
+
+- The `yes2sdk-diagnose` tool routing now lists every tool on the MCP server, including
+  the dashboard tools, and no longer states a tool count.
+- The routing notes now say Jest has its own `J-` rules.
+
+### Added
+
+- `scripts/check-tool-routing.mjs`, run in CI, fails when the routing table and the
+  server's tool list differ.
+
 ### Changed
 
 - README records MCP server `0.4.0` (`>=0.4.0 <1.0.0`), the first npm release with the
@@ -164,6 +177,7 @@ First version, ported from the Yes2SDK Claude Code plugin (0.2.0).
 - `/integrate-all` and `/yes2sdk-docs` are the `yes2sdk-integrate` and `yes2sdk-docs`
   skills. `yes2sdk-integrate` has implicit invocation turned off because it writes code.
 
+[0.5.1]: https://github.com/yes2games/yes2sdk-codex-plugins/releases/tag/v0.5.1
 [0.3.0]: https://github.com/yes2games/yes2sdk-codex-plugins/releases/tag/v0.3.0
 [0.2.0]: https://github.com/yes2games/yes2sdk-codex-plugins/releases/tag/v0.2.0
 [0.1.0]: https://github.com/yes2games/yes2sdk-codex-plugins/releases/tag/v0.1.0

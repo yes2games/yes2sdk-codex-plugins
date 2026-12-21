@@ -16,6 +16,9 @@ jobs:
       - name: Validate plugin structure
         run: node scripts/validate-plugin.mjs
 
+      - name: Check the tool routing table against the live server
+        run: node scripts/check-tool-routing.mjs
+
       # Pinned on purpose: an unpinned install lets an upstream CLI release turn this
       # job red with no change in this repo. Bump it deliberately, after a local
       # install test on the new version.

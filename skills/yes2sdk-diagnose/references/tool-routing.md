@@ -1,6 +1,6 @@
 # `yes2sdk` MCP tool routing
 
-Which of the 11 tools answers which question, and the preconditions and failure
+Which `yes2sdk` tool answers which question, and the preconditions and failure
 modes seen in practice. Routing knowledge only. Each tool's own schema and output
 is authoritative over anything written here, so call the tool rather than trusting a
 parameter list remembered from this page.
@@ -28,6 +28,16 @@ parameter list remembered from this page.
 | Would this build be rejected? | `yes2sdk:validate_integration` |
 | Is module X available on platform Y? | `yes2sdk:get_platform_capabilities` |
 | This error or symptom: what causes it? | `yes2sdk:troubleshoot` |
+| How do I sign in to the dashboard? | `yes2sdk:sign_in` |
+| Which games are on the dashboard, and what is a game's id? | `yes2sdk:list_games` |
+| The game is not on the dashboard yet | `yes2sdk:create_game` |
+| Reserve a version and get the upload command for a build | `yes2sdk:prepare_upload` |
+| The zip is uploaded. How is the build registered? | `yes2sdk:finalize_upload` |
+| Is the uploaded build ready or failed? | `yes2sdk:get_build_status` |
+| Change a game's name, description or other details | `yes2sdk:update_game` |
+| Set or remove a game's icon or banner | `yes2sdk:set_game_image` |
+| The image is uploaded. How is it applied? | `yes2sdk:finalize_image_upload` |
+| Rename a build | `yes2sdk:rename_build` |
 
 ## The two-mode tools
 
@@ -85,9 +95,9 @@ it lists.
 
 **`yes2sdk:get_compliance_rule`** takes the rule id off a finding, whose own hint
 is only a summary. Id prefixes tell you the scope: `U-` universal, `P-` Poki, `CG-`
-CrazyGames, `Y-` Yandex, `GD-` GameDistribution, `YT-` YouTube. Jest has no
-platform-specific rule ids yet: its requirements are a manual checklist from
-`yes2sdk:get_platform_requirements`, and only `U-` rules run against a Jest build.
+CrazyGames, `Y-` Yandex, `GD-` GameDistribution, `YT-` YouTube, `J-` Jest.
+Jest also has launch checklist items that are checked by hand, listed by
+`yes2sdk:get_platform_requirements`.
 
 **`yes2sdk:validate_integration`** has static and behavioral modes that are
 independent, and either can run alone. The static checks need the build; the
@@ -104,6 +114,12 @@ answers point at `yes2sdk:detect_sdk`, `yes2sdk:get_install_instructions`,
 `yes2sdk:get_compliance_rule` or `yes2sdk:validate_integration`, and say so when
 nothing matches. Cheaper than `yes2sdk:search_docs` for anything with an error
 message attached.
+
+**Dashboard tools** (`yes2sdk:sign_in` and the nine after it in the table) act on the
+user's dashboard. All except `yes2sdk:sign_in` need the user signed in or an API key;
+the docs and validation tools never do. Upload order is `yes2sdk:list_games` or `yes2sdk:create_game`, `yes2sdk:prepare_upload`, the returned
+`curl` command, `yes2sdk:finalize_upload`, then `yes2sdk:get_build_status`. Follow the
+`$yes2sdk-upload` skill rather than calling them from this page.
 
 ## Chains that work
 
