@@ -42,9 +42,11 @@ Edit the procedure here, not in the skills that call it.
 4. For any FAIL whose fix is not obvious from its hint, call
    `yes2sdk:get_compliance_rule` with the rule id before reporting.
 5. Some platforms are graded partly by hand. For Jest, `yes2sdk:validate_integration`
-   runs only the universal rules, and the platform's own requirements are a manual
-   launch checklist. Call `yes2sdk:get_platform_requirements` for that platform and
-   list each manual item as not checked. A clean automated run there is never a pass.
+   runs Jest's own `J-` rules alongside the universal ones, but only from an event log
+   passed as `eventLogJson`. Without one, report the `J-` rules as not run. The rest of
+   Jest's launch checklist is manual: call `yes2sdk:get_platform_requirements` for that
+   platform and list each `[manual]` item as not checked. A clean automated run there
+   is never a pass.
 6. Report as below.
 7. Never soften or reinterpret a FAIL, and never mark one resolved by reasoning.
    The rule set is the platform's, not this plugin's; if a finding looks wrong,

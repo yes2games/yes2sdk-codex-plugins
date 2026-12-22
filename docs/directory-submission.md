@@ -119,6 +119,11 @@ reviewer has no dashboard account; the upload skill only runs when asked for by 
 
 ## Release notes
 
+0.5.1:
+
+> Fixes the `yes2sdk-diagnose` tool routing so it covers every Yes2SDK tool, including
+> the dashboard tools, and corrects what is checked automatically for Jest.
+
 0.5.0:
 
 > Sign in to the Yes2 dashboard, opt-in, with `codex mcp login yes2sdk` or by asking to

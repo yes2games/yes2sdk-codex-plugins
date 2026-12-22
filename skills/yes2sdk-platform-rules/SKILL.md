@@ -36,13 +36,16 @@ Jest is the outlier. It is mobile-first and earns from IAP and subscriptions onl
 with no in-game ads. Ad calls stay safe and end in a no-fill, so keep rules 2 and 3
 for the other platforms (Unity reports the no-fill through `onError` with no
 `afterAd`, so resume there too), but no progression may depend on a rewarded ad.
-Its own checks are a manual launch checklist that `yes2sdk:validate_integration`
-does not grade: save guest progress before any login prompt; schedule a D1 to D7
-notification sequence with images once the player registers; recover and complete
-incomplete purchases at startup; never re-offer a subscription the player holds;
-show `auth.showRegistrationPrompt` to guests only, with Automatic login reminders
-(`jest.autoLoginReminders: false`) turned off so there is one prompt; save in the
-`exitRequested` handler. Fetch the checklist with `yes2sdk:get_platform_requirements`
+`yes2sdk:validate_integration` checks Jest's own `J-` rules from an Inspector
+`eventLogJson`, among them: save guest progress before any login prompt; show
+`auth.showRegistrationPrompt` to guests only; schedule a D1 to D7 notification
+sequence with images once the player registers; recover and consume incomplete
+purchases at startup; never re-offer a subscription the player holds; save in the
+`exitRequested` handler; request no ads. Checked by hand: load time on a real phone;
+launch data read from the entry payload; no links or haptics pointing outside Jest;
+purchases verified on your server; asset paths beyond the `index.html` check; and
+Automatic login reminders (`jest.autoLoginReminders: false`) turned off when the game
+shows its own prompt. Fetch both lists with `yes2sdk:get_platform_requirements`
 rather than working from this paragraph.
 
 Jest needs Core 2.10.0, Unity 2.11.0 or Defold 1.8.0 or later (take the exact pins
