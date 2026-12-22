@@ -122,7 +122,7 @@ reviewer has no dashboard account; the upload skill only runs when asked for by 
 0.5.1:
 
 > Fixes the `yes2sdk-diagnose` tool routing so it covers every Yes2SDK tool, including
-> the dashboard tools.
+> the dashboard tools, and corrects what is checked automatically for Jest.
 
 0.5.0:
 

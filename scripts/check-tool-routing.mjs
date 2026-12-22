@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
+import { setTimeout as sleep } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -12,19 +13,32 @@ const die = (msg) => {
   process.exit(1);
 };
 
+class Outage extends Error {}
+
+async function post(params) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "content-type": "application/json", accept: "application/json, text/event-stream" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params }),
+        signal: AbortSignal.timeout(5_000),
+      });
+      if (res.status >= 500) throw new Error(`HTTP ${res.status}`);
+      return { res, text: await res.text() };
+    } catch (e) {
+      if (attempt === 3) throw new Outage(e.cause?.message || e.cause?.code || e.message);
+      await sleep(1_000);
+    }
+  }
+}
+
 async function listTools() {
-  const signal = AbortSignal.timeout(10_000);
   const names = [];
   let cursor;
   do {
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "content-type": "application/json", accept: "application/json, text/event-stream" },
-      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: cursor ? { cursor } : {} }),
-      signal,
-    });
+    const { res, text } = await post(cursor ? { cursor } : {});
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const text = await res.text();
     const data = res.headers.get("content-type")?.includes("text/event-stream")
       ? text.split("\n").find((line) => line.startsWith("data:"))?.slice(5)
       : text;
@@ -40,9 +54,12 @@ const section = read(TABLE).split(/^## Pick a tool by question$/m)[1]?.split(/^#
 const listed = [...section.matchAll(/^\|.*\| `yes2sdk:(\w+)` \|\s*$/gm)].map((m) => m[1]);
 if (!listed.length) die(`${TABLE}: no tool rows found under "## Pick a tool by question"`);
 
-const live = await listTools().catch((e) =>
-  die(`Could not read the tool list from ${url}, so the routing table was not checked: ${e.cause?.message ?? e.message}`),
-);
+const live = await listTools().catch((e) => {
+  if (!(e instanceof Outage)) die(`Could not read the tool list from ${url}, so the routing table was not checked: ${e.message}`);
+  const prefix = process.env.GITHUB_ACTIONS ? "::warning::" : "Warning: ";
+  console.log(`${prefix}${url} is unavailable (${e.message}), so the routing table was not checked.`);
+  process.exit(0);
+});
 
 const missing = live.filter((name) => !listed.includes(name));
 const gone = listed.filter((name) => !live.includes(name));

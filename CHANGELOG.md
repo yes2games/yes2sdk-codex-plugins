@@ -12,12 +12,14 @@ All notable changes to this plugin. Format follows
 
 - The `yes2sdk-diagnose` tool routing now lists every tool on the MCP server, including
   the dashboard tools, and no longer states a tool count.
-- The routing notes now say Jest has its own `J-` rules.
+- Jest guidance now says the server checks Jest's own `J-` rules from an Inspector event
+  log, and which launch checklist items are still manual.
 
 ### Added
 
 - `scripts/check-tool-routing.mjs`, run in CI, fails when the routing table and the
-  server's tool list differ.
+  server's tool list differ. An unreachable server or a server error only prints a
+  warning.
 
 ### Changed
 

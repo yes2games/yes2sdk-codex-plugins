@@ -111,8 +111,9 @@ skill name, or run `/skills`.
 `yes2sdk-verify` takes the path to your **extracted** WebGL/HTML5 build; if you leave it
 off it asks once. On a JavaScript/TypeScript project it builds first with your Vite
 build script and checks the output folder (`dist/`). An Inspector event log can be added for the behavioral checks. Without one,
-the report says which checks did not run. For Jest, the automated checks cover only the
-universal rules, so the report lists Jest's manual launch checklist as not yet checked.
+the report says which checks did not run. Jest's own `J-` rules also
+need that log. The rest of Jest's launch checklist is manual, and the report lists it
+as not yet checked.
 
 ## MCP tool coverage
 
