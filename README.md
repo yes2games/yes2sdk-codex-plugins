@@ -39,8 +39,9 @@ a game there, sign in once with your dashboard account:
 codex mcp login yes2sdk
 ```
 
-You can also ask Codex to "sign in to Yes2", which calls the `sign_in` tool; once you're
-signed in, the same tool reports the account and studio in use.
+You can also ask Codex to "sign in to Yes2", which calls the `sign_in` tool. It opens no
+browser by itself: Codex tells you to run the command above. Once you're signed in, the
+same tool reports the account and studio in use.
 
 Your browser opens the dashboard; log in if needed. The approval page shows which app is
 asking, the account it will act as (your studio and role, or your personal games on a
