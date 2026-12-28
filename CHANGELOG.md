@@ -6,6 +6,12 @@ All notable changes to this plugin. Format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- The sign-in steps in the `yes2sdk-upload` skill and the README now match the server:
+  `sign_in` opens no browser, and the user runs `codex mcp login yes2sdk`, also after a
+  missing permission.
+
 ## [0.5.1] - 2026-12-22
 
 ### Fixed
