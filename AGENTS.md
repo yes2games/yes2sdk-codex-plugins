@@ -67,8 +67,17 @@ No em or en dashes anywhere; the validator fails on them.
 
 ## Before committing
 
+- `bash scripts/checks.sh` runs what CI runs: the validator, the tool routing check and
+  the install test with the CLI version CI pins, which it downloads through `npx`.
 - `node scripts/validate-plugin.mjs` must pass.
 - For manifest or marketplace changes, run the install test from the README against a
   throwaway `CODEX_HOME`.
 - Version bumps touch `.codex-plugin/plugin.json` and `package.json`, plus a
   `CHANGELOG.md` entry.
+
+## House rules
+
+- Add no code comments. Keep the ones that are there.
+- No AI attribution in commits, pull requests or issues.
+- Never commit, print or log a secret, token or key.
+- The marketplace installs from `main`, so what merges there is what a new install gets.
